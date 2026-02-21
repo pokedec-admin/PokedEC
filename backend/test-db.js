@@ -4,11 +4,11 @@ const connectionString = 'postgresql://postgres:REDACTED@fkcktcwtnmuflasiueji.su
 
 async function test() {
     const client = new Client({
-        user: 'postgres.fkcktcwtnmuflasiueji',
-        host: 'aws-0-eu-central-1.pooler.supabase.com',
+        user: 'postgres',
+        host: 'db.fkcktcwtnmuflasiueji.supabase.co',
         database: 'postgres',
         password: 'x+DEqb$GR+5_%p%',
-        port: 6543,
+        port: 5432,
         ssl: { rejectUnauthorized: false }
     });
     try {
