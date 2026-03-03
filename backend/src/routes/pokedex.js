@@ -420,7 +420,7 @@ router.delete('/:pokemon_id', authenticateToken, async (req, res) => {
         );
 
         if (result.rows.length === 0) {
-            return res.status(404).json({ error: 'Pokemon not found in pokedex' });
+            return res.status(404).json({ error: 'Failed to toggle pokemon' });
         }
 
         res.json({ message: 'Pokemon removed from pokedex' });
@@ -506,17 +506,18 @@ router.patch('/:pokemon_id/toggle/:field', authenticateToken, async (req, res) =
         }
 
         const form_name = req.query.form || 'Normal';
-        const query = `UPDATE pokedex 
-                 SET ${field} = NOT ${field} 
-                 WHERE user_id = $1 AND pokemon_id = $2 AND form_name = $3
-                 RETURNING * `;
+        const query = `INSERT INTO pokedex (user_id, pokemon_id, form_name, ${field})
+                 VALUES ($1, $2, $3, true)
+                 ON CONFLICT (user_id, pokemon_id, form_name)
+                 DO UPDATE SET ${field} = NOT pokedex.${field}
+                 RETURNING *`;
         const params = [req.user.id, pokemon_id, form_name];
         // (Unified logic handles all fields)
 
         const result = await pool.query(query, params);
 
         if (result.rows.length === 0) {
-            return res.status(404).json({ error: 'Pokemon not found in pokedex' });
+            return res.status(404).json({ error: 'Failed to toggle pokemon' });
         }
 
         // Fetch the full entry with joins to avoid losing data in frontend
@@ -639,7 +640,7 @@ RETURNING * `,
         );
 
         if (result.rows.length === 0) {
-            return res.status(404).json({ error: 'Pokemon not found in pokedex' });
+            return res.status(404).json({ error: 'Failed to toggle pokemon' });
         }
 
         res.json(result.rows[0]);
@@ -664,7 +665,7 @@ RETURNING * `,
         );
 
         if (result.rows.length === 0) {
-            return res.status(404).json({ error: 'Pokemon not found in pokedex' });
+            return res.status(404).json({ error: 'Failed to toggle pokemon' });
         }
 
         res.json(result.rows[0]);
@@ -794,33 +795,6 @@ router.patch('/:pokemon_id/purifie', authenticateToken, async (req, res) => {
 });
 
 // Generic toggle endpoint for any boolean field
-router.patch('/:pokemon_id/toggle/:field', authenticateToken, async (req, res) => {
-    const { pokemon_id, field } = req.params;
-
-    // Allowlist of valid fields to prevent SQL injection
-    const validFields = [
-        'has_normal', 'has_shiny', 'has_lucky', 'has_trade', 'has_xxl', 'has_xxs',
-        'has_gmax', 'has_dynamax', 'has_mega', 'has_obscure', 'has_purifie', 'has_parfait',
-        'trade_shiny', 'trade_xxl', 'trade_xxs', 'trade_gmax', 'trade_dynamax',
-        'trade_mega', 'trade_purified', 'trade_perfect'
-    ];
-
-    if (!validFields.includes(field)) {
-        return res.status(400).json({ error: 'Invalid field' });
-    }
-
-    try {
-        const pool = getPool(req);
-        const result = await pool.query(
-            `UPDATE pokedex SET ${field} = NOT ${field} WHERE user_id = $1 AND pokemon_id = $2 RETURNING * `,
-            [req.user.id, pokemon_id]
-        );
-        if (result.rows.length === 0) return res.status(404).json({ error: 'Pokemon not found' });
-        res.json(result.rows[0]);
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: 'Server error' });
-    }
 });
 
 // IMPORTANT: Specific routes MUST come before parametrized routes (:pokemon_id)
