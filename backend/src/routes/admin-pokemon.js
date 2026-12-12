@@ -6,7 +6,8 @@ const fs = require('fs');
 const os = require('os');
 const { authenticateAdmin, supabase } = require('../middleware/auth');
 const sharp = require('sharp');
-const fileType = require('file-type');
+// file-type is ESM-only (v17+): loaded lazily with a dynamic import
+const loadFileType = () => import('file-type');
 
 // ==================== POKEMON MASTER ROUTES ====================
 
@@ -679,7 +680,8 @@ router.post('/pokemon/upload-image', authenticateAdmin, (req, res, next) => {
         const fileBuffer = fs.readFileSync(req.file.path);
 
         // 2. MIME Validation using file-type
-        const type = await fileType.fromBuffer(fileBuffer);
+        const { fileTypeFromBuffer } = await loadFileType();
+        const type = await fileTypeFromBuffer(fileBuffer);
         const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
         
         if (!type || !allowedTypes.includes(type.mime)) {
