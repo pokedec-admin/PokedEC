@@ -35,7 +35,8 @@ dans la CI GitHub (chaque PR, chaque push sur `main`, et chaque lundi pour les f
 - aucune vulnérabilité **haute ou critique** dans les dépendances de production (`npm audit --omit=dev`, backend et frontend) ;
 - aucun secret dans les fichiers suivis (clé privée, mot de passe de base en clair, clé Supabase `service_role` / `sb_secret_`) ;
 - aucun fichier `.env` suivi ;
-- toutes les images sont de vraies images, et aucun nom de fichier n'est invalide sous Windows.
+- toutes les images sont de vraies images, et aucun nom de fichier n'est invalide sous Windows ;
+- la vérification des certificats TLS n'est jamais désactivée (`NODE_TLS_REJECT_UNAUTHORIZED` à 0).
 
 À lancer aussi à la main avant d'ouvrir une PR : `./scripts/security-check.sh`. Côté base, consulter aussi les conseillers de sécurité
 Supabase (Advisors) avant chaque migration.
