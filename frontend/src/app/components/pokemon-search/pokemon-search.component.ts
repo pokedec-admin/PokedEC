@@ -8,7 +8,6 @@ import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-pokemon-search',
-    standalone: true,
     imports: [CommonModule, FormsModule],
     templateUrl: './pokemon-search.component.html',
     styleUrls: ['./pokemon-search.component.css']

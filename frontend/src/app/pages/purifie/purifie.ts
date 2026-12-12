@@ -26,10 +26,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-purifie',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-purifie',
+    imports: [CommonModule],
+    template: `
     <div class="purifie-container">
       <h2>🌟 Mes Pokémon Purifiés</h2>
       <p class="subtitle">Pokémon Purifiés collectés</p>
@@ -68,7 +67,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .purifie-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

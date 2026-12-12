@@ -12,7 +12,6 @@ interface Feature {
 
 @Component({
     selector: 'app-help',
-    standalone: true,
     imports: [CommonModule, RouterLink],
     templateUrl: './help.html',
     styleUrls: ['./help.css']

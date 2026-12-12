@@ -26,10 +26,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-shiny',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-shiny',
+    imports: [CommonModule],
+    template: `
     <div class="shiny-container">
       <h2>✨ Mes Pokémon Chromatiques (Shiny)</h2>
       <p class="subtitle">Pokémon Shiny collectés</p>
@@ -68,7 +67,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .shiny-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

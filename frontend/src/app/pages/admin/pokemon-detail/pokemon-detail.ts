@@ -8,7 +8,6 @@ import { AdminPokemonService, PokemonMaster, Classification, Region, PokemonType
 
 @Component({
     selector: 'app-pokemon-detail',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterLink],
     templateUrl: './pokemon-detail.html',
     styleUrl: './pokemon-detail.css'

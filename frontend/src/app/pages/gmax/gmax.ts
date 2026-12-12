@@ -27,10 +27,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-gmax',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-gmax',
+    imports: [CommonModule],
+    template: `
     <div class="gmax-container">
       <h2>⚡ Mes Pokémon G-MAX</h2>
       <p class="subtitle">Pokémon Gigamax collectés</p>
@@ -69,7 +68,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .gmax-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

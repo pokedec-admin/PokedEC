@@ -7,7 +7,6 @@ import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../../environments/environment';
 @Component({
     selector: 'app-admin-import',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterLink],
     templateUrl: './import.html',
     styleUrls: ['../admin.css']

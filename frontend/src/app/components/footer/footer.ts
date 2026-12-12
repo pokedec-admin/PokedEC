@@ -14,7 +14,6 @@ interface Suggestion {
 
 @Component({
     selector: 'app-footer',
-    standalone: true,
     imports: [CommonModule, RouterLink],
     templateUrl: './footer.html',
     styleUrl: './footer.css'

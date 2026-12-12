@@ -5,10 +5,9 @@ import { RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-forgot-password',
-  standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
-  template: `
+    selector: 'app-forgot-password',
+    imports: [CommonModule, FormsModule, RouterLink],
+    template: `
     <div class="forgot-container">
       <img src="/Logo_Pokedec.png" alt="Logo" class="logo">
       <h2>Mot de passe oublié</h2>
@@ -36,7 +35,7 @@ import { AuthService } from '../../services/auth.service';
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .forgot-container {
       max-width: 400px;
       margin: 80px auto;

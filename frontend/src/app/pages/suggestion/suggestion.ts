@@ -6,7 +6,6 @@ import { Router } from '@angular/router';
 
 @Component({
     selector: 'app-suggestion',
-    standalone: true,
     imports: [CommonModule, FormsModule],
     templateUrl: './suggestion.html',
     styles: [`

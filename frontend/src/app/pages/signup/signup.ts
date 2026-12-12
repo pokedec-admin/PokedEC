@@ -6,10 +6,9 @@ import { AuthService } from '../../services/auth.service';
 import { HttpClient } from '@angular/common/http';
 
 @Component({
-  selector: 'app-signup',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, FormsModule],
-  template: `
+    selector: 'app-signup',
+    imports: [CommonModule, ReactiveFormsModule, RouterLink, FormsModule],
+    template: `
     <div class="signup-container">
       <img src="/Logo_Pokedec.png" alt="Logo" class="signup-logo">
       <h2 *ngIf="!successMessage">Créer un compte</h2>
@@ -67,7 +66,7 @@ import { HttpClient } from '@angular/common/http';
       <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
     </div>
   `,
-  styles: [`
+    styles: [`
     .signup-container {
       max-width: 500px;
       margin: 50px auto;
