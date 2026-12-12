@@ -54,6 +54,16 @@ if [ "$TARGET_ENV" == "cloud" ]; then
         git stash pop || true
     fi
     echo "☁️   Cible : CLOUD (Vercel + Render + Supabase)"
+
+    # Security gate: nothing is published while it fails
+    echo "🔒  Contrôle de sécurité avant publication..."
+    for app in backend frontend; do
+        (cd "$PROJECT_ROOT/$app" && npm ci --no-audit --no-fund >/dev/null 2>&1) || true
+    done
+    if ! "$PROJECT_ROOT/scripts/security-check.sh"; then
+        echo "⛔  Publication annulée : corriger les vulnérabilités signalées, puis relancer."
+        exit 1
+    fi
 else
     echo "🟠  Cible : DEV   →  localhost:8080"
 fi
