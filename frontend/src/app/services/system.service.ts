@@ -38,8 +38,4 @@ export class SystemService {
     getMonitoring(): Observable<MonitoringResponse> {
         return this.http.get<MonitoringResponse>(`${this.apiUrl}/monitoring`);
     }
-
-    deploy(target: string = 'nas'): Observable<any> {
-        return this.http.post(`${this.apiUrl}/deploy`, { target });
-    }
 }

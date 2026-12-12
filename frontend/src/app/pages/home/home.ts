@@ -33,8 +33,6 @@ export class Home implements OnInit {
     currentVersion: string = '';
     monitoringData: any = null;
     isLoadingMonitoring = false;
-    deployingTarget: string | null = null;
-    switchingTarget: string | null = null;
 
     get teamBadge(): string {
         if (!this.team) return '';
@@ -125,12 +123,6 @@ export class Home implements OnInit {
         private systemService: SystemService
     ) { }
 
-    // Deployment Modal State
-    showDeployModal = false;
-    deploymentLogs: string[] = [];
-    deploymentStatus: 'idle' | 'running' | 'success' | 'error' = 'idle';
-    deploymentTarget = '';
-
     ngOnInit(): void {
         this.loadSystemStatus();
 
@@ -169,45 +161,6 @@ export class Home implements OnInit {
                 }
             }
         }
-    }
-
-    deploy() {
-        if (this.deployingTarget) return;
-
-        const target = 'nas';
-        this.deployingTarget = target;
-        this.deploymentTarget = target;
-        this.showDeployModal = true;
-        this.deploymentStatus = 'running';
-        this.deploymentLogs = [`🚀 Starting deployment to NAS...`, '⏳ Please wait, this may take a few minutes...'];
-
-        this.systemService.deploy(target).subscribe({
-            next: (res: any) => {
-                console.log('Deployment started', res);
-                this.deploymentLogs.push('✅ Deployment command sent to backend.');
-                this.deploymentLogs.push('🔄 Deployment is running in background on the NAS.');
-                this.deploymentLogs.push('⚠️  Note: Real-time logs are not yet available via API.');
-                this.deploymentLogs.push('👉 Please check the Monitoring Dashboard in a few minutes to see the status change.');
-
-                this.deploymentStatus = 'success';
-                this.deployingTarget = null;
-
-                // Refresh monitoring after a delay
-                setTimeout(() => this.loadMonitoring(), 5000);
-            },
-            error: (err) => {
-                console.error('Deployment failed', err);
-                this.deploymentLogs.push(`❌ Error: ${err.error?.error || err.message}`);
-                this.deploymentStatus = 'error';
-                this.deployingTarget = null;
-            }
-        });
-    }
-
-    closeDeployModal() {
-        if (this.deploymentStatus === 'running') return;
-        this.showDeployModal = false;
-        this.deploymentLogs = [];
     }
 
     loadSystemStatus() {

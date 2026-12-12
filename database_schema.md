@@ -1,4 +1,4 @@
-# Database Schema Documentation - ng-PokedEC
+# Database Schema Documentation - Poked'EC
 
 ## Entity-Relationship Diagram (ERD)
 

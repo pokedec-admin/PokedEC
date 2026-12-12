@@ -59,7 +59,6 @@ The following secrets were identified and exposed in the original GitHub reposit
 - ✅ `.env.local` excluded
 - ✅ `.env.render` excluded
 - ✅ `.env.*.local` excluded
-- ✅ `.env.synology` excluded
 - ✅ `.env.supabase` excluded
 - ✅ `*.env` excluded (wildcard)
 - ✅ `.env.example` INCLUDED (for documentation)

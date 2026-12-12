@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Send a Supabase invite using the Admin API
 # Usage:
-# SUPABASE_URL=https://<project>.supabase.co SERVICE_ROLE_KEY=ey... ./invite-user.sh user@example.com https://www.pokedec.ch/accept-invite
+# SUPABASE_URL=https://<project>.supabase.co SERVICE_ROLE_KEY=ey... ./invite-user.sh user@example.com https://www.pokedec.ch/reset-password
 
 set -euo pipefail
 
@@ -11,7 +11,7 @@ if [ "$#" -lt 1 ]; then
 fi
 
 EMAIL="$1"
-REDIRECT_TO="${2:-https://www.pokedec.ch/accept-invite}"
+REDIRECT_TO="${2:-https://www.pokedec.ch/reset-password}"
 
 if [ -z "${SUPABASE_URL:-}" ] || [ -z "${SERVICE_ROLE_KEY:-}" ]; then
   echo "Error: Please set SUPABASE_URL and SERVICE_ROLE_KEY environment variables." >&2

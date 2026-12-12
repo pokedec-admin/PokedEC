@@ -23,7 +23,6 @@ export class AdminImportComponent {
 
     environments = [
         { id: 'ACTUEL', name: 'Environnement Actuel (DEV/Local)', url: environment.apiUrl },
-        { id: 'BACKUP', name: 'Environnement Backup (NAS)', url: environment.backupApiUrl },
         { id: 'CLOUD', name: 'CLOUD (Production)', url: 'https://pokedec-backend.onrender.com/api' }
     ];
 

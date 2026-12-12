@@ -11,7 +11,8 @@
     "build": "echo 'No build step required for JS'",
     "render-start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "test": "jest --detectOpenHandles --forceExit"
+    "test": "jest --detectOpenHandles --forceExit",
+    "create-admin": "node src/migrations/create_default_admin.js"
   },
   "dependencies": {
     "@sentry/node": "^10.42.0",

@@ -2,18 +2,19 @@ const { Pool } = require('pg');
 const fs = require('fs');
 const path = require('path');
 
+if (!process.env.PROD_DATABASE_URL) {
+    console.error('❌ PROD_DATABASE_URL is not set (Supabase connection string).');
+    process.exit(1);
+}
+
 const prodPool = new Pool({
-    user: process.env.PROD_DB_USER || 'postgres',
-    host: process.env.PROD_DB_HOST || '192.168.1.199',
-    database: process.env.PROD_DB_NAME || 'postgres',
-    password: process.env.PROD_DB_PASSWORD || 'postgres',
-    port: process.env.PROD_DB_PORT || 5433,
-    ssl: process.env.PROD_DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
+    connectionString: process.env.PROD_DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
     connectionTimeoutMillis: 5000
 });
 
 async function runMigration() {
-    console.log(`🔌 Connecting to PROD DB at ${process.env.PROD_DB_HOST}:${process.env.PROD_DB_PORT}...`);
+    console.log('🔌 Connecting to PROD DB (Supabase)...');
     const client = await prodPool.connect();
     try {
         await client.query('SELECT 1');
