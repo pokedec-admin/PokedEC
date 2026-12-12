@@ -38,10 +38,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-trade',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-trade',
+    imports: [CommonModule],
+    template: `
     <div class="trade-container">
       <h2>🔄 Centre d'Échanges</h2>
       <p class="subtitle">Gérez vos Pokémon à l'échange et découvrez des opportunités avec d'autres dresseurs</p>
@@ -187,7 +186,7 @@ interface RegionGroup {
     </div>
 
   `,
-  styles: [`
+    styles: [`
     .trade-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

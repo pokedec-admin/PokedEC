@@ -26,10 +26,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-obscure',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-obscure',
+    imports: [CommonModule],
+    template: `
     <div class="obscure-container">
       <h2>👿 Mes Pokémon Obscurs</h2>
       <p class="subtitle">Pokémon Obscurs collectés</p>
@@ -68,7 +67,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .obscure-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

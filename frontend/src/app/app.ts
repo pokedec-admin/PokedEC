@@ -8,11 +8,10 @@ import { NotificationService } from './services/notification.service';
 import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet, Header, Footer, CommonModule],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+    selector: 'app-root',
+    imports: [RouterOutlet, Header, Footer, CommonModule],
+    templateUrl: './app.html',
+    styleUrl: './app.css'
 })
 export class App {
   constructor(

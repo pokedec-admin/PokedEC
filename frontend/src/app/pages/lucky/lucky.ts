@@ -26,10 +26,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-lucky',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-lucky',
+    imports: [CommonModule],
+    template: `
     <div class="lucky-container">
       <h2>🍀 Mes Pokémon Chanceux</h2>
       <p class="subtitle">Pokémon Chanceux collectés</p>
@@ -68,7 +67,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .lucky-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

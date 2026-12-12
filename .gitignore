@@ -7,7 +7,6 @@
 .env.local
 .env.render
 .env.*.local
-.env.synology
 .env.supabase
 .agents/*
 .agents/rules/*
@@ -16,6 +15,11 @@
 .agents/memory/*
 *.env
 prod-ca-2021.crt
+
+# Agent / assistant files (kept out of the public repo)
+CLAUDE.md
+.claude/
+certificats/
 
 # Keep only the example
 !.env.example

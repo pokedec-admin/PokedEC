@@ -11,7 +11,6 @@ interface Tech {
 
 @Component({
     selector: 'app-credits',
-    standalone: true,
     imports: [CommonModule, RouterLink],
     templateUrl: './credits.html',
     styleUrls: ['./credits.css']

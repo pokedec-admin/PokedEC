@@ -1,5 +1,17 @@
+/**
+ * Création du premier (et unique) compte administrateur.
+ *
+ * Aucun mot de passe n'est stocké dans le code : l'administrateur reçoit une
+ * invitation Supabase par e-mail et choisit son mot de passe à la première ouverture.
+ *
+ * Usage :
+ *   ADMIN_EMAIL=moi@example.com [ADMIN_TRAINER_NAME=Admin] npm run create-admin
+ *
+ * Variables requises : DATABASE_URL (ou DB_*), SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+ * Optionnel : ADMIN_REDIRECT_URL (page d'acceptation de l'invitation, défaut FRONTEND_URL/reset-password).
+ */
 const { Pool } = require('pg');
-const bcrypt = require('bcryptjs');
+const { createClient } = require('@supabase/supabase-js');
 
 const poolConfig = process.env.DATABASE_URL
     ? {
@@ -14,43 +26,51 @@ const poolConfig = process.env.DATABASE_URL
         port: process.env.DB_PORT || 5432,
     };
 
-const pool = new Pool(poolConfig);
-
 async function createDefaultAdmin() {
+    const email = (process.env.ADMIN_EMAIL || '').trim();
+    const trainerName = (process.env.ADMIN_TRAINER_NAME || 'Admin').trim();
+    const frontendUrl = (process.env.FRONTEND_URL || 'http://localhost:4200').replace(/\/$/, '');
+    const redirectTo = process.env.ADMIN_REDIRECT_URL || `${frontendUrl}/reset-password`;
+
+    if (!email) {
+        console.error('[create-admin] ADMIN_EMAIL est requis.');
+        process.exit(1);
+    }
+    if (!process.env.SUPABASE_URL || !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+        console.error('[create-admin] SUPABASE_URL et SUPABASE_SERVICE_ROLE_KEY sont requis.');
+        process.exit(1);
+    }
+
+    const pool = new Pool(poolConfig);
+    const supabase = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+
     try {
-        console.log('[Migration] Checking for existing admin user...');
-
-        // Check if any admin exists
-        const adminCheck = await pool.query('SELECT id FROM trainers WHERE is_admin = true');
-
+        const adminCheck = await pool.query('SELECT id FROM trainers WHERE is_admin = true LIMIT 1');
         if (adminCheck.rows.length > 0) {
-            console.log('[Migration] Admin user already exists. Skipping creation.');
-            process.exit(0);
+            console.log('[create-admin] Un administrateur existe déjà. Rien à faire.');
+            return;
         }
 
-        console.log('[Migration] No admin found. Creating default admin user...');
-
-        const email = 'admin@pokedec.com';
-        const password = 'admin123';
-        const hashedPassword = await bcrypt.hash(password, 10);
-        const trainerName = 'Admin';
-        const team = 'Harmony';
+        console.log(`[create-admin] Invitation de ${email}...`);
+        const { data, error } = await supabase.auth.admin.inviteUserByEmail(email, {
+            redirectTo,
+            data: { trainer_name: trainerName, is_admin: true }
+        });
+        if (error) throw new Error(error.message);
 
         await pool.query(
-            `INSERT INTO trainers (email, password, trainer_name, team, is_admin, email_verified, preferred_language)
-             VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-            [email, hashedPassword, trainerName, team, true, true, 'fr']
+            `INSERT INTO trainers (email, trainer_name, is_admin, is_active, email_verified, supabase_uid, preferred_language)
+             VALUES ($1, $2, true, true, true, $3, 'fr')`,
+            [email, trainerName, data.user.id]
         );
 
-        console.log(`[Migration] Default admin created successfully.`);
-        console.log(`[Migration] Email: ${email}`);
-        console.log(`[Migration] Password: ${password}`);
-
-        process.exit(0);
-    } catch (err) {
-        console.error('[Migration] Error:', err);
-        process.exit(1);
+        console.log('[create-admin] Administrateur créé. Il choisira son mot de passe via le lien reçu par e-mail.');
+    } finally {
+        await pool.end();
     }
 }
 
-createDefaultAdmin();
+createDefaultAdmin().catch((err) => {
+    console.error('[create-admin] Erreur :', err.message);
+    process.exit(1);
+});

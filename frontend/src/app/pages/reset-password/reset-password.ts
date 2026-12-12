@@ -5,10 +5,9 @@ import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-reset-password',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  template: `
+    selector: 'app-reset-password',
+    imports: [CommonModule, FormsModule],
+    template: `
     <div class="reset-container">
       <h2>Réinitialiser le mot de passe</h2>
       <p>Entrez votre nouveau mot de passe ci‑dessous.</p>

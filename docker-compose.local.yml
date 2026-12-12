@@ -5,7 +5,7 @@ services:
     ports:
       - "8080:80"
     volumes:
-      - ./nginx/nginx.synology.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/nginx.local.conf:/etc/nginx/nginx.conf:ro
     depends_on:
       - frontend
       - backend
@@ -38,7 +38,6 @@ services:
       # Simulate shared volume between backend and frontend
       - ./backend/src:/app/src
       - ./frontend/public/images:/frontend/public/images
-      - ./deploy:/deployment/deploy
     environment:
       - DB_HOST=db
       - DB_USER=postgres

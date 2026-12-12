@@ -53,7 +53,7 @@ Normaliser la base de données en supprimant les données dupliquées. Les colon
 
 ```bash
 # 1. Se connecter à la DB locale
-cd /Users/eugenio/ECDEV/ng-PokedEC
+cd PokedEC  # racine du dépôt
 docker ps  # Vérifier que le conteneur tourne
 
 # 2. Exécuter la migration
@@ -66,55 +66,23 @@ docker exec -it ng-pokedec-db-1 psql -U postgres postgres -c "\d pokedex"
 docker-compose restart backend
 ```
 
-### Environnement PROD (Synology NAS)
+### Environnement PROD (Supabase)
 
 ⚠️ **IMPORTANT : Faire un backup AVANT** ⚠️
 
 ```bash
+# PROD_DATABASE_URL = chaîne de connexion Supabase (voir .env.local)
 # 1. Backup de la DB PROD
-ssh -p 596 eugenio@192.168.1.199 "sudo docker exec pokedec-blue-green-db pg_dump -U postgres postgres" > backup_prod_before_migration_015_$(date +%Y%m%d).sql
+pg_dump "$PROD_DATABASE_URL" > backup_prod_before_migration_015_$(date +%Y%m%d).sql
 
-# 2. Copier le script de migration sur le NAS
-scp -P 596 backend/migrations/015_remove_redundant_pokedex_columns.sql eugenio@192.168.1.199:/tmp/
+# 2. Exécuter la migration
+psql "$PROD_DATABASE_URL" -f backend/migrations/015_remove_redundant_pokedex_columns.sql
 
-# 3. Exécuter la migration
-ssh -p 596 eugenio@192.168.1.199 "sudo docker exec -i pokedec-blue-green-db psql -U postgres postgres < /tmp/015_remove_redundant_pokedex_columns.sql"
+# 3. Vérifier
+psql "$PROD_DATABASE_URL" -c '\d pokedex'
 
-# 4. Vérifier
-ssh -p 596 eugenio@192.168.1.199 "sudo docker exec pokedec-blue-green-db psql -U postgres postgres -c '\\d pokedex'"
-
-# 5. Redéployer le code mis à jour (BLUE ou GREEN selon environnement actif)
-cd deploy
-bash deploy/deploy.sh nas
-```
-
-## ✅ Tests de validation
-
-Après la migration, vérifier que :
-
-### 1. Les données sont accessibles
-
-```sql
--- Vérifier qu'on peut récupérer les noms via JOIN
-SELECT p.pokemon_id, pm.name_fr, pm.image_url, p.has_shiny 
-FROM pokedex p 
-INNER JOIN pokemon_master pm ON p.pokemon_id = pm.pokemon_id 
-LIMIT 5;
-```
-
-### 2. L'application fonctionne
-
-- ✅ Page Pokédex affiche correctement les Pokemon
-- ✅ Page Home affiche les activités récentes
-- ✅ Page Trade affiche les Pokemon disponibles
-- ✅ Ajout de Pokemon fonctionne
-- ✅ Bulk fill fonctionne
-
-### 3. Espace disque récupéré
-
-```sql
--- Vérifier la taille de la table
-SELECT pg_size_pretty(pg_total_relation_size('pokedex')) as table_size;
+# 4. Publier le code mis à jour
+./deploy/deploy.sh cloud
 ```
 
 ## 🔄 Rollback (si nécessaire)
@@ -126,7 +94,7 @@ Si des problèmes surviennent, vous pouvez restaurer le backup :
 cat backup_dev_before_migration.sql | docker exec -i ng-pokedec-db-1 psql -U postgres postgres
 
 # PROD
-cat backup_prod_before_migration_015_YYYYMMDD.sql | ssh -p 596 eugenio@192.168.1.199 "sudo docker exec -i pokedec-blue-green-db psql -U postgres postgres"
+psql "$PROD_DATABASE_URL" < backup_prod_before_migration_015_YYYYMMDD.sql
 ```
 
 ## 📝 Notes techniques

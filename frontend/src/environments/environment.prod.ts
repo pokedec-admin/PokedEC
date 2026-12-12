@@ -1,8 +1,7 @@
 export const environment = {
     production: true,
-    version: 'V2026.08.19.21',
+    version: 'V2026.12.12.1',
     apiUrl: '/api',
-    backupApiUrl: '/api',
     supabaseUrl: 'https://fkcktcwtnmuflasiueji.supabase.co',
     supabaseKey: 'sb_publishable_x-yC3GJsTNFqVacVzLKl0g_jEWhFOOl'
 };

@@ -6,7 +6,6 @@ import { AdminPokemonService, FormNamePredefined } from '../../../services/admin
 
 @Component({
     selector: 'app-admin-form-names',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterLink],
     templateUrl: './form-names.html',
     styleUrl: './form-names.css'

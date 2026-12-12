@@ -30,7 +30,6 @@ interface RegionGroup {
 
 @Component({
     selector: 'app-forms',
-    standalone: true,
     imports: [CommonModule],
     template: `
     <div class="forms-container">

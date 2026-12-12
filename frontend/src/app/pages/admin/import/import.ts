@@ -7,7 +7,6 @@ import { AuthService } from '../../../services/auth.service';
 import { environment } from '../../../../environments/environment';
 @Component({
     selector: 'app-admin-import',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterLink],
     templateUrl: './import.html',
     styleUrls: ['../admin.css']
@@ -23,7 +22,6 @@ export class AdminImportComponent {
 
     environments = [
         { id: 'ACTUEL', name: 'Environnement Actuel (DEV/Local)', url: environment.apiUrl },
-        { id: 'BACKUP', name: 'Environnement Backup (NAS)', url: environment.backupApiUrl },
         { id: 'CLOUD', name: 'CLOUD (Production)', url: 'https://pokedec-backend.onrender.com/api' }
     ];
 

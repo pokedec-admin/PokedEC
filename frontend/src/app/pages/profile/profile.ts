@@ -21,7 +21,6 @@ interface Suggestion {
 
 @Component({
     selector: 'app-profile',
-    standalone: true,
     imports: [CommonModule, FormsModule],
     templateUrl: './profile.html',
     styleUrl: './profile.css'

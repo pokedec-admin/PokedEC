@@ -28,10 +28,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-dynamax',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-dynamax',
+    imports: [CommonModule],
+    template: `
     <div class="dynamax-container">
       <h2>🌀 Mes Pokémon Dynamax</h2>
       <p class="subtitle">Pokémon Dynamax collectés</p>
@@ -70,7 +69,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .dynamax-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

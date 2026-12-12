@@ -13,7 +13,6 @@ interface EditableUser extends User {
 
 @Component({
     selector: 'app-admin-trainers',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterLink],
     templateUrl: './trainers.html',
     styleUrls: ['../admin.css'] // Reuse existing styles

@@ -26,7 +26,7 @@ UPDATE trainers SET email_verified = true WHERE email_verified IS NULL;
 
 -- 5. Set default admin user to active (if exists)
 UPDATE trainers SET is_admin = true, is_active = true, email_verified = true
-WHERE email = 'admin@YOUR_DOMAIN.com' OR email = 'thebestcoyotte@fec.ch';
+WHERE email = 'admin@YOUR_DOMAIN.com';
 
 -- Verification
 SELECT 'Users table columns:' as info;

@@ -151,7 +151,7 @@ After configuration, test email sending:
 ## Security Notes
 
 ### For GitHub Publication
-- ✅ Never commit `.env.local` or `.env.synology` (already in `.gitignore`)
+- ✅ Never commit `.env` or `.env.local` (already in `.gitignore`)
 - ✅ Use `.env.example` with placeholder values
 - ✅ Document setup in this file
 - ✅ Each deployment uses its own SMTP credentials
@@ -167,17 +167,17 @@ After configuration, test email sending:
 ## Environment Files
 
 ### `.env.local` (Local Development)
-- **Location:** `/path/to/ng-PokedEC/.env.local`
+- **Location:** `/path/to/PokedEC/.env.local`
 - **Purpose:** Local Docker development
 - **Not committed to Git**
 
-### `.env.synology` (Production - Synology NAS)
-- **Location:** `/path/to/ng-PokedEC/.env.synology`
-- **Purpose:** Production deployment
-- **Not committed to Git**
+### Production (Render)
+- **Location:** Render dashboard → backend service → Environment
+- **Purpose:** Production SMTP settings (`SMTP_*`)
+- **Never stored in Git**
 
 ### `.env.example` (Template)
-- **Location:** `/path/to/ng-PokedEC/.env.example`
+- **Location:** `/path/to/PokedEC/.env.example`
 - **Purpose:** Template with placeholder values
 - **Committed to Git** (no real credentials)
 

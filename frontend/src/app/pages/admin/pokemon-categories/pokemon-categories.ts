@@ -33,7 +33,6 @@ interface RegionGroup {
 
 @Component({
     selector: 'app-pokemon-categories',
-    standalone: true,
     imports: [CommonModule, FormsModule],
     templateUrl: './pokemon-categories.html',
     styleUrl: './pokemon-categories.css'

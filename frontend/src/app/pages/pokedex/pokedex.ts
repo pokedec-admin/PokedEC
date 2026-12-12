@@ -58,7 +58,6 @@ interface RegionGroup {
 
 @Component({
     selector: 'app-pokedex',
-    standalone: true,
     imports: [CommonModule, FormsModule, PokemonSearchComponent],
     templateUrl: './pokedex.html',
     styleUrls: ['./pokedex.css']
