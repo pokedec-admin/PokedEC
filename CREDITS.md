@@ -6,11 +6,12 @@ Ce projet **Poked'EC** a été réalisé avec passion pour la communauté Pokém
 
 Ce projet a été conçu et développé avec l'assistance d'une **Intelligence Artificielle avancée** développée par **Google DeepMind**.
 
-## � Environnement de Développement
+## 💻 Environnement de Développement
 
 - **[Antigravity](https://antigravity.google/)** : Le meilleur IDE du moment, propulsé par l'IA, qui a permis de réaliser ce projet en un temps record.
+- **[Claude](https://claude.com/claude-code)** (Anthropic, via Claude Code) : a repris et sécurisé l'ensemble du développement passé — passage intégral au cloud, correction des vulnérabilités, durcissement de la base Supabase, réparation des images et mise en place du contrôle de sécurité avant chaque publication.
 
-## �🛠️ Technologies Open Source
+## 🛠️ Technologies Open Source
 
 Nous tenons à remercier les communautés Open Source qui ont créé les outils formidables sur lesquels repose cette application :
 
