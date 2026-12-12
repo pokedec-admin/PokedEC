@@ -26,10 +26,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-parfait',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-parfait',
+    imports: [CommonModule],
+    template: `
     <div class="parfait-container">
       <h2>💯 Mes Pokémon Parfaits (100%)</h2>
       <p class="subtitle">Pokémon avec des stats parfaites collectés</p>
@@ -68,7 +67,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .parfait-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

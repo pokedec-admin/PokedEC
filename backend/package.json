@@ -1,8 +1,8 @@
 {
   "name": "backend",
-  "version": "V2026.08.19.21",
+  "version": "V2026.12.12.1",
   "engines": {
-    "node": "18.x"
+    "node": "22.x"
   },
   "description": "",
   "main": "src/index.js",
@@ -11,7 +11,8 @@
     "build": "echo 'No build step required for JS'",
     "render-start": "node src/index.js",
     "dev": "nodemon src/index.js",
-    "test": "jest --detectOpenHandles --forceExit"
+    "test": "jest --detectOpenHandles --forceExit",
+    "create-admin": "node src/migrations/create_default_admin.js"
   },
   "dependencies": {
     "@sentry/node": "^10.42.0",
@@ -23,17 +24,17 @@
     "dotenv": "^16.6.1",
     "express": "^4.18.2",
     "express-rate-limit": "^8.3.0",
-    "file-type": "^16.5.4",
+    "file-type": "^22.3.0",
     "helmet": "^7.1.0",
     "ioredis": "^5.10.0",
     "joi": "^18.0.2",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.0.2",
-    "nodemailer": "^7.0.11",
+    "nodemailer": "^10.6.6",
     "pg": "^8.18.0",
     "qrcode": "^1.5.4",
     "redis": "^5.11.0",
-    "sharp": "^0.34.5",
+    "sharp": "^0.35.6",
     "speakeasy": "^2.0.0",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",

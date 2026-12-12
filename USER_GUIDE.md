@@ -1,6 +1,6 @@
-# Guide Utilisateur - ng-PokedEC
+# Guide Utilisateur - Poked'EC
 
-Bienvenue sur **ng-PokedEC**, votre application de gestion de collection Pokémon GO !
+Bienvenue sur **Poked'EC**, votre application de gestion de collection Pokémon GO !
 
 ---
 

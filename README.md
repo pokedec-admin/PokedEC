@@ -47,29 +47,28 @@ L'application offre une interface intuitive pour marquer les Pokémon capturés 
 ### 🛡️ Pour les Administrateurs
 - **Gestion des Utilisateurs** : Modération et activation des comptes.
 - **Configuration Globale** : Définition des règles de disponibilité des variantes pour chaque Pokémon (ex: "est-ce que ce Pokémon peut être Shiny ?").
-- **Import & Synchronisation de Données** : Outils complets pour la synchronisation globale (DEV ↔ PROD / Cloud / NAS) incluant les utilisateurs, le Pokédex, la disponibilité des catégories, les suggestions et les filtres utilisateur.
+- **Import & Synchronisation de Données** : Outils complets pour la synchronisation globale (DEV ↔ PROD) incluant les utilisateurs, le Pokédex, la disponibilité des catégories, les suggestions et les filtres utilisateur.
 
 ## 🏗️ Architecture & Tech Stack
 
-L'architecture est pensée pour la résilience et la haute disponibilité :
+L'application est **100 % cloud** (Vercel + Render + Supabase) :
 
 - **Frontend** : [Angular 18](https://angular.io/) (SPA) hébergé sur **Vercel**.
 - **PWA & Offline** : Service Worker Angular pour le cache des ressources et des données API (Pokedex, images).
 - **Observabilité** : Système de logging robuste avec [Winston](https://github.com/winstonjs/winston) et monitoring des requêtes HTTP avec [Morgan].
-- **Failover Intelligent** : Système de basculement automatique entre un serveur primaire (ex: NAS local / Synology) et un serveur de backup cloud (Supabase).
+- **Backend** : Node.js / Express hébergé sur **Render**.
+- **Base de données, Auth & Storage** : **Supabase** (PostgreSQL).
 - **Versioning Automatisé** : Gestion automatique des versions et tags Git lors de chaque déploiement.
 - **Indicateur Réseau** : Badge visuel dynamique dans l'UI informant de l'état de la connexion (Online / Offline / Backend Issue).
 
-### Flux de données & Failover
+### Flux de données
 (Voir `ARCHITECTURE_OVERVIEW.md` pour plus de détails)
 
 ```mermaid
 graph TD
-    User((Utilisateur)) --> Frontend[Angular SPA]
-    Frontend --> Interceptor{Failover Interceptor}
-    Interceptor -- Normal (Primaire) --> NAS[NAS Backend / DB]
-    Interceptor -- Erreur/Timeout --> Supabase[Supabase API / DB]
-    NAS -- Sync auto (Cron) --> Supabase
+    User((Utilisateur)) --> Frontend[Angular SPA - Vercel]
+    Frontend -- /api --> Backend[API Express - Render]
+    Backend --> Supabase[(Supabase PostgreSQL / Auth / Storage)]
 ```
 
 ## 🛠️ Installation & Configuration
@@ -118,11 +117,11 @@ La sécurité est une priorité du projet. Un audit complet a été réalisé :
 
 ## 📂 Documentation Supplémentaire
 
-- 🏗️ **[Architecture Détaillée](./ARCHITECTURE_OVERVIEW.md)** : Fonctionnement du système de basculement.
+- 🏗️ **[Architecture Détaillée](./ARCHITECTURE_OVERVIEW.md)** : Hébergement cloud et flux de données.
 - ⚙️ **[Configuration](./CONFIGURATION.md)** : Liste détaillée des variables d'environnement.
 - 📡 **[Documentation API](./API_DOCUMENTATION.md)** : Endpoints disponibles.
 - 👤 **[Guide Utilisateur](./USER_GUIDE.md)** : Comment utiliser l'application au quotidien.
-- 🚀 **[Checklist Production](./PRODUCTION_CHECKLIST.md)** : Pour un déploiement réussi.
+- 🚀 **[Déploiement](./deploy/README.md)** : Releases et mise en production.
 
 ## 🤝 Contribution
 

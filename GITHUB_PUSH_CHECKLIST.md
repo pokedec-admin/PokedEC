@@ -11,7 +11,7 @@ All hardcoded secrets have been removed from the source code and replaced with e
 ### 1. **Verify Local Repository Status**
 
 ```bash
-cd /home/user/ECDEV/PokeFEC_FS_Cloud
+cd PokedEC  # racine du dépôt
 
 # Check for any remaining secrets
 git status
@@ -92,7 +92,6 @@ cat .gitignore | grep -E "^\\.env|^\\*\\.env"
 # .env.local
 # .env.render
 # .env.*.local
-# .env.synology
 # .env.supabase
 # *.env
 ```
@@ -116,20 +115,20 @@ git check-ignore .env .env.render .env.supabase
 ### Create New Repository on GitHub
 
 1. Go to **github.com/new**
-2. Create repository: `PokeFEC_FS_Cloud_Cleaned` or similar name
+2. Create repository: `PokedEC` or similar name
 3. **DO NOT initialize with README** (we already have one)
 4. Copy the repository URL
 
 ### Push Code to GitHub
 
 ```bash
-cd /home/user/ECDEV/PokeFEC_FS_Cloud
+cd PokedEC  # racine du dépôt
 
 # Initialize git (if not already done)
 git init
 
 # Add remote
-git remote add origin https://github.com/YOUR_USERNAME/PokeFEC_FS_Cloud_Cleaned.git
+git remote add origin https://github.com/YOUR_USERNAME/PokedEC.git
 
 # Stage all files (excluding .gitignore'd files)
 git add -A

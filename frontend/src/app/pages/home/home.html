@@ -126,7 +126,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let env of ['DEV', 'NAS', 'CLOUD']">
+                        <tr *ngFor="let env of ['DEV', 'CLOUD']">
                             <td><strong>{{ env }}</strong></td>
                             <td><small>{{ monitoringData[env]?.url }}</small></td>
                             <td>
@@ -143,19 +143,6 @@
                 </table>
                 <div *ngIf="!monitoringData && !isLoadingMonitoring" class="no-data">
                     Aucune donnée de monitoring disponible.
-                </div>
-            </div>
-
-            <!-- Deployment Controls (Only visible in DEV) -->
-            <div class="deployment-controls" *ngIf="currentEnv === 'DEV'">
-                <h3>🚀 Contrôle de Déploiement</h3>
-                <div class="control-actions">
-                    <div class="action-group">
-                        <h4>Déploiement</h4>
-                        <button (click)="deploy()" class="btn-deploy" [disabled]="deployingTarget">
-                            {{ deployingTarget ? 'Déploiement en cours...' : '🚀 Déployer sur NAS' }}
-                        </button>
-                    </div>
                 </div>
             </div>
         </div>

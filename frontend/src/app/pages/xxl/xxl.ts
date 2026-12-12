@@ -26,10 +26,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-xxl',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-xxl',
+    imports: [CommonModule],
+    template: `
     <div class="xxl-container">
       <h2>📏 Mes Pokémon XXL</h2>
       <p class="subtitle">Pokémon de taille XXL collectés</p>
@@ -68,7 +67,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .xxl-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

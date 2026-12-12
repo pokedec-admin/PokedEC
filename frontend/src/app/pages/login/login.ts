@@ -12,10 +12,9 @@ declare global {
 }
 
 @Component({
-  selector: 'app-login',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, FormsModule],
-  template: `
+    selector: 'app-login',
+    imports: [CommonModule, ReactiveFormsModule, RouterLink, FormsModule],
+    template: `
     <div class="login-container">
       <img src="/Logo_Pokedec.png" alt="Logo" class="login-logo">
       <h2>Login to PokedEC</h2>
@@ -52,7 +51,7 @@ declare global {
       <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
     </div>
   `,
-  styles: [`
+    styles: [`
     .login-container {
       max-width: 400px;
       margin: 50px auto;

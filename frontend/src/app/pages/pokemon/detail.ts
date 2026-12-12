@@ -6,7 +6,6 @@ import { AuthService } from '../../services/auth.service';
 
 @Component({
     selector: 'app-pokemon-detail',
-    standalone: true,
     imports: [CommonModule],
     templateUrl: './detail.html',
     styleUrls: ['./detail.css']

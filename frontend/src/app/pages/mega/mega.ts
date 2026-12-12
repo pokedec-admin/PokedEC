@@ -27,10 +27,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-mega',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-mega',
+    imports: [CommonModule],
+    template: `
     <div class="mega-container">
       <h2>🧬 Mes Pokémon Méga</h2>
       <p class="subtitle">Pokémon Méga collectés</p>
@@ -69,7 +68,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .mega-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

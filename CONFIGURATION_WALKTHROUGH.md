@@ -1,15 +1,12 @@
 # 🛠️ Walkthrough : Configuration de Poked'EC
 
-Ce guide détaille comment configurer les trois environnements du projet.
+Ce guide détaille comment configurer les environnements du projet (DEV local et CLOUD).
 
 ## 📁 Fichiers de Configuration
 
-Le projet utilise trois fichiers `.env` principaux :
-
 1.  **`.env`** (à la racine) : Utilisé pour le développement local (DEV) avec Docker.
-2.  **`.env.synology`** : Utilisé pour le déploiement sur le NAS Synology (NAS).
-3.  **Variables d'Environnement CLOUD** : Configuré sur Vercel (Frontend) et Render (Backend).
-4.  **`.env.local`** : Optionnel, pour vos configurations spécifiques de développement.
+2.  **`.env.local`** : Configuration du backend DEV (chargé par `docker-compose.yml`).
+3.  **Variables d'Environnement CLOUD** : Configurées sur Vercel (Frontend) et Render (Backend).
 
 ## 🚀 Étapes de Configuration
 
@@ -17,12 +14,13 @@ Le projet utilise trois fichiers `.env` principaux :
 - Copiez `.env.example` en `.env`.
 - Les valeurs par défaut fonctionnent généralement avec `docker-compose up`.
 
-- Assurez-vous que `DATABASE_URL` pointe vers votre instance PostgreSQL.
-- **Déploiement** : Utilisez `./deploy/deploy.sh` pour automatiser la montée en version, le tagging Git et le déploiement sur le NAS et le CLOUD.
+- Assurez-vous que `DATABASE_URL` pointe vers votre instance PostgreSQL locale.
+- Renseignez `PROD_DATABASE_URL` (Supabase) pour pouvoir importer les données de production via la page admin **Import Données**.
 
-### 3. Synchronisation Supabase (Failover)
-- Pour que le basculement automatique fonctionne, vous devez renseigner les clés Supabase dans vos fichiers `.env`.
-- Consultez `SUPABASE_CONFIG_GUIDE.md` pour obtenir ces clés.
+### 2. Production (CLOUD)
+- Frontend sur **Vercel**, backend sur **Render**, base de données / auth sur **Supabase**.
+- **Déploiement** : `./deploy/deploy.sh cloud` automatise la montée en version, le tagging Git et la création de la branche de release sur GitHub.
+- Consultez `SUPABASE_CONFIG_GUIDE.md` pour obtenir les clés Supabase.
 
 ## 📡 Nouvelles Fonctionnalités Performance
 
@@ -33,4 +31,4 @@ Le backend utilise désormais Winston pour une journalisation structurée. En d�
 L'application est installable sur mobile et bureau. Elle met en cache les données critiques pour permettre une consultation rapide même sans réseau.
 
 ---
-*Dernière mise à jour : 13 Mars 2026*
+*Dernière mise à jour : 11 Décembre 2026*
