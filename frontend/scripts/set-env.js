@@ -18,7 +18,6 @@ const envConfigFile = `export const environment = {
     production: true,
     version: '${process.env.APP_VERSION || 'V' + new Date().toISOString().split('T')[0].replace(/-/g, '.') + '.14'}',
     apiUrl: '${process.env.API_URL || '/api'}',
-    backupApiUrl: '/api',
     supabaseUrl: '${supabaseUrl}',
     supabaseKey: '${process.env.SUPABASE_ANON_KEY || 'sb_publishable_x-yC3GJsTNFqVacVzLKl0g_jEWhFOOl'}'
 };

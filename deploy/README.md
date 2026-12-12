@@ -1,43 +1,41 @@
 # Déploiement Poked'EC
 
-Ce dossier contient les scripts pour déployer l'application `ng-PokedEC` sur les différents environnements.
+Poked'EC est **100 % cloud** :
 
-## Architecture
+| Composant | Hébergement |
+|-----------|-------------|
+| Frontend (Angular) | Vercel (`frontend/vercel.json` proxifie `/api` vers Render) |
+| Backend (Node/Express) | Render (`pokedec-backend.onrender.com`) |
+| Base de données / Auth / Storage | Supabase |
+| Dépôt Git | GitHub `pokedec-admin/PokedEC` (remote `origin`) |
 
-L'application supporte 3 environnements distincts :
+Il n'y a plus de serveur auto-hébergé ni de bascule automatique (failover) : le frontend appelle uniquement l'API cloud.
 
-1.  **DEV (localhost)** : Pour le développement local avec Docker Compose.
-2.  **NAS (Serveur Synology)** : Serveur local de backup. Le frontend Angular est pré-compilé (si poussé via DockerHub) ou récupéré via GitHub Actions, et l'application tourne via Container Manager.
-3.  **CLOUD (GitHub CI/CD)** : Environnement de production hébergé sur Supabase, Render et Vercel.
+## Environnements
 
-## Prérequis (NAS)
-
-1.  **SSH Activé** sur le NAS.
-2.  **Docker / Container Manager** installé sur le NAS.
-3.  Fichier `.env.synology` correctement rempli.
+1. **DEV (localhost)** : développement local avec Docker Compose (`docker-compose.yml` ou `docker-compose.local.yml`).
+2. **CLOUD** : production sur Vercel + Render + Supabase.
 
 ## Utilisation
 
 Depuis la racine du projet :
 
 ```bash
-./deploy/deploy.sh dev    # Déploie localement pour les tests
-./deploy/deploy.sh nas    # Transfère et déploie sur le NAS
-./deploy/deploy.sh cloud  # Crée une branche de release pour la CI/CD
+./deploy/deploy.sh cloud  # Crée une branche release/<version> + tag et les pousse sur GitHub
+./deploy/deploy.sh dev    # Rebuild et démarre la stack locale (http://localhost:8080)
 ```
 
-Le script va :
-1.  **Valider l'environnement cible**.
-2.  **Incrémenter la version** automatiquement dans les fichiers de configuration (frontend/backend).
-3.  *(Pour NAS)* : Transférer les ressources nécessaires au NAS et redémarrer les conteneurs.
-4.  *(Pour CLOUD)* : Créer une branche de diffusion (release), créer un commit et un tag de version, puis pousser sur GitHub pour déclencher la CI/CD. **Une Pull Request devra ensuite être créée.**
+Le remote utilisé est `origin` (GitHub). Pour en utiliser un autre : `GIT_REMOTE=<remote> ./deploy/deploy.sh cloud`.
 
 ## CI/CD et Versioning
 
-Pour protéger la branche `main`, le script n'y pousse plus directement.
-Lors de l'utilisation de la commande pour le cloud (`./deploy/deploy.sh cloud`), le script génère automatiquement :
-- La montée de version.
-- Une nouvelle branche nommée `release/VYYYY.MM.DD.x`.
-- Un tag annoté pour la version.
+Pour protéger la branche `main`, le script n'y pousse pas directement. En mode `cloud`, il génère :
+- la montée de version (`frontend/src/environments/*.ts`, `package.json`) ;
+- une branche `release/VYYYY.MM.DD.x` ;
+- un tag annoté pour la version.
 
-Créez ensuite une Pull Request de cette branche vers `main` sur GitHub.
+Créez ensuite une Pull Request de cette branche vers `main` sur GitHub. Une fois fusionnée, Vercel et Render déploient automatiquement `main`.
+
+## Synchronisation des données (DEV ← PROD)
+
+La page admin **Import Données** (en DEV uniquement) copie la base Supabase de production vers la base locale. Elle utilise `PROD_DATABASE_URL` (+ `PROD_DB_SSL=true`) défini dans `.env.local`.

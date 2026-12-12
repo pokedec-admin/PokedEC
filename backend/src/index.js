@@ -112,9 +112,7 @@ const allowedOrigins = [
   'http://localhost:4200',
   'http://localhost:4201',
   'http://localhost:8080',
-  'http://localhost:8081',
-  'http://192.0.2.10:8080',
-  'http://192.0.2.10:8081'
+  'http://localhost:8081'
 ].filter(Boolean);
 
 app.use(cors({

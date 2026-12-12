@@ -30,7 +30,7 @@ async function invite(email, redirectTo) {
 
 if (require.main === module) {
   const email = process.argv[2];
-  const redirectTo = process.argv[3] || 'https://www.pokedec.ch/accept-invite';
+  const redirectTo = process.argv[3] || 'https://www.pokedec.ch/reset-password';
   if (!email) {
     console.error('Usage: node invite-user.js user@example.com [redirect_to]');
     process.exit(1);

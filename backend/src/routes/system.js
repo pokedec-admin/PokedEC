@@ -1,7 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const axios = require('axios');
-const { exec } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const { authenticateAdmin } = require('../middleware/auth');
@@ -9,7 +8,6 @@ const { authenticateAdmin } = require('../middleware/auth');
 // Configuration
 const ENV_URLS = {
     DEV: 'http://localhost:8080',
-    NAS: 'https://back.pokedec.ch',
     CLOUD: 'https://pokedec-backend.onrender.com'
 };
 
@@ -54,7 +52,7 @@ router.get('/status', (req, res) => {
 // GET /monitoring - Probes all environments (Admin only)
 router.get('/monitoring', authenticateAdmin, async (req, res) => {
     const results = {};
-    const environments = ['DEV', 'NAS', 'CLOUD'];
+    const environments = ['DEV', 'CLOUD'];
     const currentEnv = getEnvironment();
 
     const probes = environments.map(async (env) => {
@@ -106,48 +104,6 @@ router.get('/monitoring', authenticateAdmin, async (req, res) => {
         console.error('Monitoring error:', err);
         res.status(500).json({ error: 'Monitoring failed' });
     }
-});
-
-// POST /deploy - Trigger deployment (DEV only, Admin only)
-router.post('/deploy', authenticateAdmin, (req, res) => {
-    const currentEnv = getEnvironment();
-    // Only allow deployment from DEV environment
-    if (currentEnv !== 'DEV') {
-        return res.status(403).json({ error: 'Deployment can only be triggered from DEV environment' });
-    }
-
-    const target = 'nas'; // Hardcoded to nas since we removed blue/green
-
-    // Execute shell script
-    // Note: In Docker, we mount deployment assets to /deployment
-    const scriptPath = '/deployment/deploy/deploy-synology.sh';
-    const command = `${scriptPath} ${target}`;
-
-    console.log(`🚀 Triggering deployment to ${target}...`);
-    console.log(`📂 Script path: ${scriptPath}`);
-
-    // Check if script exists
-    if (!fs.existsSync(scriptPath)) {
-        console.error(`❌ Script not found: ${scriptPath}`);
-        return res.status(500).json({
-            error: 'Deployment script not found',
-            path: scriptPath,
-            message: 'SSH tools may not be available in this container'
-        });
-    }
-
-    exec(command, (error, stdout, stderr) => {
-        if (error) {
-            console.error(`❌ Deployment error: ${error.message}`);
-            return;
-        }
-        if (stderr) {
-            console.error(`⚠️ Deployment stderr: ${stderr}`);
-        }
-        console.log(`✅ Deployment stdout: ${stdout}`);
-    });
-
-    res.json({ message: `Deployment to ${target} started`, command });
 });
 
 module.exports = router;
