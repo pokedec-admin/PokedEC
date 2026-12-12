@@ -11,7 +11,6 @@ interface Section {
 
 @Component({
     selector: 'app-schema-help',
-    standalone: true,
     imports: [CommonModule, RouterLink],
     templateUrl: './schema-help.html',
     styleUrls: ['./schema-help.css']

@@ -4,16 +4,15 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-auth-callback',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-auth-callback',
+    imports: [CommonModule],
+    template: `
     <div class="callback-container">
       <div class="loader"></div>
       <p>Finalisation de la connexion...</p>
     </div>
   `,
-  styles: [`
+    styles: [`
     .callback-container {
       display: flex;
       flex-direction: column;

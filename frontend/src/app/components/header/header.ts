@@ -15,7 +15,6 @@ interface Suggestion {
 
 @Component({
     selector: 'app-header',
-    standalone: true,
     imports: [RouterLink, RouterLinkActive, CommonModule],
     templateUrl: './header.html',
     styleUrl: './header.css'

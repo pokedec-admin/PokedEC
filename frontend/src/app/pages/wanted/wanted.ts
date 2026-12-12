@@ -100,10 +100,9 @@ interface ExportPreset {
 }
 
 @Component({
-  selector: 'app-wanted',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  template: `
+    selector: 'app-wanted',
+    imports: [CommonModule, FormsModule],
+    template: `
     <div class="wanted-container">
       <div class="hero-section">
         <h1>🔍 Les Recherchés</h1>
@@ -282,7 +281,7 @@ interface ExportPreset {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     :host { --accent: #ef4444; --glass: rgba(255, 255, 255, 0.8); --text: #1e293b; }
 
     .wanted-container { padding: 40px; max-width: 1600px; margin: 0 auto; color: var(--text-color); background: var(--bg-color); min-height: 100vh; }

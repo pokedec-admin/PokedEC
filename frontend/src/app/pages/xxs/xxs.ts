@@ -26,10 +26,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-xxs',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-xxs',
+    imports: [CommonModule],
+    template: `
     <div class="xxs-container">
       <h2>🤏 Mes Pokémon XXS</h2>
       <p class="subtitle">Pokémon de taille XXS collectés</p>
@@ -68,7 +67,7 @@ interface RegionGroup {
       </div>
     </div>
   `,
-  styles: [`
+    styles: [`
     .xxs-container { padding: 20px; max-width: 1200px; margin: 0 auto; }
     .subtitle { color: #666; margin-bottom: 20px; }
     .region-section { margin-bottom: 30px; }

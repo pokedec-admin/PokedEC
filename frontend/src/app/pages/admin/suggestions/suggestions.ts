@@ -22,7 +22,6 @@ interface Suggestion {
 
 @Component({
     selector: 'app-admin-suggestions',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterLink],
     templateUrl: './suggestions.html',
     styleUrls: ['../admin.css']

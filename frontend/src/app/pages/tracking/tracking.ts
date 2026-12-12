@@ -24,10 +24,9 @@ interface RegionGroup {
 }
 
 @Component({
-  selector: 'app-tracking',
-  standalone: true,
-  imports: [CommonModule],
-  template: `
+    selector: 'app-tracking',
+    imports: [CommonModule],
+    template: `
     <div class="tracking-container">
       <div class="header-section">
         <button class="back-button" (click)="goBack()">← Retour</button>
@@ -89,7 +88,7 @@ interface RegionGroup {
       </ng-template>
     </div>
   `,
-  styles: [`
+    styles: [`
     .tracking-container {
       padding: 2rem;
       max-width: 1200px;

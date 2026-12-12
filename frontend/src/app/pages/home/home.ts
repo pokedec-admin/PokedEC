@@ -12,7 +12,6 @@ import { PokemonSearchComponent } from '../../components/pokemon-search/pokemon-
 
 @Component({
     selector: 'app-home',
-    standalone: true,
     imports: [CommonModule, RouterLink, FormsModule, PokemonSearchComponent],
     templateUrl: './home.html',
     styleUrl: './home.css'

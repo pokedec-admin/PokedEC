@@ -29,7 +29,6 @@ interface RegionGroup {
 
 @Component({
     selector: 'app-regional',
-    standalone: true,
     imports: [CommonModule],
     template: `
     <div class="regional-container">

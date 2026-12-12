@@ -6,7 +6,6 @@ import { AdminPokemonService, PokemonMaster, Classification, Region, PokemonType
 
 @Component({
     selector: 'app-admin-pokemon-list',
-    standalone: true,
     imports: [CommonModule, FormsModule, RouterLink],
     templateUrl: './pokemon-list.html',
     styleUrls: ['../admin.css']
