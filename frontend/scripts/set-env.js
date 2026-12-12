@@ -14,9 +14,12 @@ if (supabaseUrl && !supabaseUrl.startsWith('http')) {
     supabaseUrl = 'https://' + supabaseUrl;
 }
 
+// Version shown in the footer: APP_VERSION if set, otherwise the version in package.json
+const appVersion = process.env.APP_VERSION || require('../package.json').version;
+
 const envConfigFile = `export const environment = {
     production: true,
-    version: '${process.env.APP_VERSION || 'V' + new Date().toISOString().split('T')[0].replace(/-/g, '.') + '.14'}',
+    version: '${appVersion}',
     apiUrl: '${process.env.API_URL || '/api'}',
     supabaseUrl: '${supabaseUrl}',
     supabaseKey: '${process.env.SUPABASE_ANON_KEY || 'sb_publishable_x-yC3GJsTNFqVacVzLKl0g_jEWhFOOl'}'

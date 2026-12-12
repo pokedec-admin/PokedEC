@@ -1,6 +1,6 @@
 {
   "name": "backend",
-  "version": "V2026.12.12.3",
+  "version": "V2026.12.12.4",
   "engines": {
     "node": "22.x"
   },
