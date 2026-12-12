@@ -27,6 +27,19 @@ Depuis la racine du projet :
 
 Le remote utilisé est `origin` (GitHub). Pour en utiliser un autre : `GIT_REMOTE=<remote> ./deploy/deploy.sh cloud`.
 
+## Contrôle de sécurité avant publication
+
+`./deploy/deploy.sh cloud` lance d'abord `./scripts/security-check.sh` et **s'arrête si le contrôle échoue**. Le même contrôle tourne
+dans la CI GitHub (chaque PR, chaque push sur `main`, et chaque lundi pour les failles découvertes après coup). Il vérifie :
+
+- aucune vulnérabilité **haute ou critique** dans les dépendances de production (`npm audit --omit=dev`, backend et frontend) ;
+- aucun secret dans les fichiers suivis (clé privée, mot de passe de base en clair, clé Supabase `service_role` / `sb_secret_`) ;
+- aucun fichier `.env` suivi ;
+- toutes les images sont de vraies images, et aucun nom de fichier n'est invalide sous Windows.
+
+À lancer aussi à la main avant d'ouvrir une PR : `./scripts/security-check.sh`. Côté base, consulter aussi les conseillers de sécurité
+Supabase (Advisors) avant chaque migration.
+
 ## CI/CD et Versioning
 
 Pour protéger la branche `main`, le script n'y pousse pas directement. En mode `cloud`, il génère :

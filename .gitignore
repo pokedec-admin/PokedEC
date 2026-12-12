@@ -19,6 +19,7 @@ prod-ca-2021.crt
 # Agent / assistant files (kept out of the public repo)
 CLAUDE.md
 .claude/
+skills-lock.json
 certificats/
 
 # Keep only the example
