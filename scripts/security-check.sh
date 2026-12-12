@@ -5,6 +5,7 @@
 #   2. secrets committed in tracked files (private keys, hardcoded DB passwords, Supabase secret keys)
 #   3. tracked .env files
 #   4. "images" that are not images (an HTML page saved as .png) and file names invalid on Windows
+#   5. TLS certificate checks disabled for the whole process (NODE_TLS_REJECT_UNAUTHORIZED=0)
 #
 # Usage: ./scripts/security-check.sh            (from the repository root or anywhere inside it)
 #        AUDIT_LEVEL=critical ./scripts/security-check.sh   to only block on critical findings
@@ -60,6 +61,10 @@ BAD_NAMES=$(git ls-files | grep -E '[?*:<>|"]' || true)
 FAKE=$(git ls-files 'frontend/public/images/*.png' 'frontend/public/images/*.jpg' 'frontend/public/images/*.webp' 2>/dev/null \
   | while read -r f; do file -b "$f" | grep -q 'image data' || echo "$f"; done)
 if [ -n "$FAKE" ]; then fail "files that are not images: $(echo "$FAKE" | wc -l | tr -d ' ')"; echo "$FAKE" | head -20; else ok "all images are real images"; fi
+
+# 5. TLS certificate verification disabled globally
+TLS_OFF=$(git grep -n -I -E -e "NODE_TLS_REJECT_UNAUTHORIZED[\"' ]*[=:][ ]*[\"']?0" -- . ':!scripts/security-check.sh' || true)
+if [ -n "$TLS_OFF" ]; then fail "TLS certificate verification disabled (NODE_TLS_REJECT_UNAUTHORIZED=0):"; echo "$TLS_OFF" | cut -c1-120; else ok "TLS certificate verification left on"; fi
 
 echo
 if [ "$FAILED" -ne 0 ]; then
