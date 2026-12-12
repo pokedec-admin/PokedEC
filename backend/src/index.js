@@ -155,9 +155,31 @@ app.use('/api/system', systemRoutes);
 app.use('/api/suggestions', require('./routes/suggestions'));
 app.use('/api/trade', require('./routes/trade'));
 
+// Supabase's direct host (db.<ref>.supabase.co) is IPv6-only, which hosts such as
+// Render cannot reach. When SUPABASE_POOLER_HOST is set, a direct-host URL is
+// routed through the Supavisor session pooler instead (same password).
+function resolveDatabaseUrl(rawUrl) {
+  const poolerHost = process.env.SUPABASE_POOLER_HOST;
+  if (!rawUrl || !poolerHost) return rawUrl;
+  try {
+    const url = new URL(rawUrl);
+    const match = url.hostname.match(/^db\.([a-z0-9]+)\.supabase\.co$/);
+    if (!match) return rawUrl;
+    const ref = match[1];
+    url.hostname = poolerHost;
+    url.port = process.env.SUPABASE_POOLER_PORT || '5432';
+    if (!url.username.includes('.')) url.username = `${url.username || 'postgres'}.${ref}`;
+    console.log(`🔀 DATABASE_URL: direct host replaced by pooler ${poolerHost}`);
+    return url.toString();
+  } catch (e) {
+    console.error('Invalid DATABASE_URL, using it unchanged:', e.message);
+    return rawUrl;
+  }
+}
+
 const poolConfig = process.env.DATABASE_URL
   ? {
-    connectionString: process.env.DATABASE_URL,
+    connectionString: resolveDatabaseUrl(process.env.DATABASE_URL),
     ssl: process.env.DB_SSL === 'false' ? false : { rejectUnauthorized: false }
   }
   : {
@@ -345,7 +367,8 @@ async function initDB() {
     console.log('✅ Background initializations completed');
   } catch (err) {
     console.error('❌ Database initialization error:', err);
-    // Don't exit process, let retry happen or healthcheck fail
+    // Don't exit the process: retry in the background so a temporary outage heals itself
+    setTimeout(initDB, 30000);
   }
 }
 
