@@ -32,6 +32,7 @@ Nous tenons à remercier les communautés Open Source qui ont créé les outils 
 ## 📊 Données & Images
 
 - **[PokéAPI](https://pokeapi.co/)** : L'API RESTful gratuite qui fournit toutes les données Pokémon (noms, stats, sprites) utilisées dans cette application. Une ressource inestimable pour la communauté !
+- **[PokeMiners / pogo_assets](https://github.com/PokeMiners/pogo_assets)** : images des motifs de Spinda de Pokémon GO.
 
 ## 🎨 Ressources Graphiques
 
