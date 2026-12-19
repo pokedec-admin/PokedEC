@@ -4,7 +4,7 @@ const rateLimit = require('express-rate-limit');
 const { createClient } = require('@supabase/supabase-js');
 const { authenticateToken, authenticateAdmin } = require('../middleware/auth');
 const { generate2FASecret, verify2FAToken } = require('../utils/twoFactor');
-const jwt = require('jsonwebtoken');
+const crypto = require('crypto');
 const Joi = require('joi');
 const { validateBody } = require('../middleware/validation');
 
@@ -25,6 +25,25 @@ const authLimiter = rateLimit({
     standardHeaders: true,
     legacyHeaders: false,
 });
+
+// Fields of a trainer row that must never leave the server
+const PRIVATE_TRAINER_FIELDS = ['password', 'two_factor_secret'];
+const publicTrainer = (row) => {
+    if (!row) return row;
+    const copy = { ...row };
+    for (const f of PRIVATE_TRAINER_FIELDS) delete copy[f];
+    return copy;
+};
+
+// Pending 2FA challenges, kept in server memory only: the client receives an opaque random id,
+// never the Supabase session, which is handed out only after a valid 2FA code.
+const TWO_FA_TTL_MS = 5 * 60 * 1000;
+const TWO_FA_MAX_ATTEMPTS = 5;
+const pendingTwoFactor = new Map();
+const purgeExpiredChallenges = () => {
+    const now = Date.now();
+    for (const [id, c] of pendingTwoFactor) if (c.expiresAt <= now) pendingTwoFactor.delete(id);
+};
 
 // Pool is obtained from app.locals (set up in index.js) to ensure correct DB per environment
 const getPool = (req) => req.app.locals.pool;
@@ -107,7 +126,7 @@ router.get('/profile', authenticateToken, async (req, res) => {
         if (result.rows.length === 0) {
             return res.status(404).json({ error: 'User profile not found' });
         }
-        res.json({ user: result.rows[0] });
+        res.json({ user: publicTrainer(result.rows[0]) });
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Server error' });
@@ -265,16 +284,15 @@ router.post('/login', authLimiter, validateBody(loginSchema), async (req, res) =
     }
     // Check if 2FA is enabled
     if (backendUser.two_factor_enabled && backendUser.two_factor_secret) {
-        // Issue a temporary pre-auth token
-        const preAuthToken = jwt.sign(
-            { 
-                action: '2fa_challenge', 
-                userId: backendUser.id,
-                supabase_session: data.session
-            },
-            process.env.JWT_SECRET || 'your-secret-key',
-            { expiresIn: '5m' }
-        );
+        // Issue an opaque, single-use pre-auth id; the session stays on the server until the 2FA code is checked
+        purgeExpiredChallenges();
+        const preAuthToken = crypto.randomBytes(32).toString('hex');
+        pendingTwoFactor.set(preAuthToken, {
+            userId: backendUser.id,
+            session: data.session,
+            expiresAt: Date.now() + TWO_FA_TTL_MS,
+            attempts: 0
+        });
         return res.json({ 
             require_2fa: true, 
             preAuthToken,
@@ -289,7 +307,7 @@ router.post('/login', authLimiter, validateBody(loginSchema), async (req, res) =
     res.json({ 
         token: data.session.access_token, 
         refresh_token: data.session.refresh_token,
-        user: { ...data.user, ...backendUser } 
+        user: { ...data.user, ...publicTrainer(backendUser) } 
     });
     } catch (authErr) {
         console.error('Supabase auth error:', authErr);
@@ -370,13 +388,14 @@ router.post('/2fa/disable', authenticateToken, async (req, res) => {
 router.post('/2fa/verify', authLimiter, async (req, res) => {
     const { preAuthToken, token } = req.body;
     try {
-        const decoded = jwt.verify(preAuthToken, process.env.JWT_SECRET || 'your-secret-key');
-        if (decoded.action !== '2fa_challenge') {
-            return res.status(401).json({ error: 'Invalid pre-auth token' });
+        purgeExpiredChallenges();
+        const challenge = typeof preAuthToken === 'string' ? pendingTwoFactor.get(preAuthToken) : undefined;
+        if (!challenge) {
+            return res.status(401).json({ error: 'Invalid or expired pre-auth token' });
         }
 
         const pool = getPool(req);
-        const userRes = await pool.query('SELECT * FROM trainers WHERE id = $1', [decoded.userId]);
+        const userRes = await pool.query('SELECT * FROM trainers WHERE id = $1', [challenge.userId]);
         const backendUser = userRes.rows[0];
 
         if (!backendUser || !backendUser.two_factor_enabled || !backendUser.two_factor_secret) {
@@ -384,13 +403,18 @@ router.post('/2fa/verify', authLimiter, async (req, res) => {
         }
 
         const isValid = verify2FAToken(token, backendUser.two_factor_secret);
-        if (!isValid) return res.status(401).json({ error: 'Invalid 2FA token' });
+        if (!isValid) {
+            challenge.attempts += 1;
+            if (challenge.attempts >= TWO_FA_MAX_ATTEMPTS) pendingTwoFactor.delete(preAuthToken);
+            return res.status(401).json({ error: 'Invalid 2FA token' });
+        }
 
-        const session = decoded.supabase_session;
+        pendingTwoFactor.delete(preAuthToken);
+        const session = challenge.session;
         res.json({ 
             token: session.access_token, 
             refresh_token: session.refresh_token,
-            user: { ...backendUser } 
+            user: publicTrainer(backendUser) 
         });
     } catch (err) {
         console.error(err);
